@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eaf2f8;
+            margin: 0;
+        }
+
+        header {
+            background-color: #154360;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo img {
+            width: 120px;
+            height: 120px;
+            background-color: white;
+            padding: 5px;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        header h2 {
+            font-size: 20px;
+        }
+
+        .container {
+            background-color: white;
+            width: 85%;
+            max-width: 400px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px #aaa;
+        }
+
+        .container h2 {
+            text-align: center;
+            color: #154360;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #154360;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #2874a6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #154360;
+        }
+
+        #result {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            color: #154360;
+            padding: 15px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <img src="PUT_YOUR_LOGO_IMAGE_HERE" alt="UTAS Logo">
+        </div>
+
+        <h1>University of Technology and Applied Sciences</h1>
+        <h2>Salalah Branch</h2>
+        <p>Student Grade Calculator</p>
+
+    </header>
+
+    <div class="container">
+
+        <h2>Student Details</h2>
+
+        <label>Student Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+
+        <label>Subject:</label>
+        <input type="text" id="subject" placeholder="Enter subject">
+
+        <label>Marks (0-100):</label>
+        <input type="number" id="marks" placeholder="Enter your marks">
+
+        <button onclick="calculateGrade()">Calculate Grade</button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <footer>
+        University of Technology and Applied Sciences - Salalah
+    </footer>
+
+    <script>
+
+        function calculateGrade() {
+
+            let name = document.getElementById("name").value;
+            let subject = document.getElementById("subject").value;
+            let marks = document.getElementById("marks").value;
+
+            let result = document.getElementById("result");
+
+            if (name == "" || subject == "" || marks == "") {
+
+                result.innerHTML = "Please fill in all fields!";
+                result.style.color = "red";
+                result.style.backgroundColor = "#ffe6e6";
+
+            }
+            else if (marks < 0 || marks > 100) {
+
+                result.innerHTML = "Please enter marks between 0 and 100.";
+                result.style.color = "red";
+                result.style.backgroundColor = "#ffe6e6";
+
+            }
+            else {
+
+                marks = Number(marks);
+
+                let grade;
+
+                if (marks >= 80) {
+                    grade = "Excellent!";
+                }
+                else if (marks >= 50) {
+                    grade = "Good!";
+                }
+                else {
+                    grade = "Needs Improvement!";
+                }
+
+                result.style.color = "#154360";
+                result.style.backgroundColor = "#e8f6f3";
+
+                result.innerHTML =
+                    "Student Name: " + name +
+                    "<br>Subject: " + subject +
+                    "<br>Marks: " + marks +
+                    "<br>Grade: " + grade;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
